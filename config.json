@@ -1,0 +1,77 @@
+{
+  "site": {
+    "title": "AntonLu HomePage",
+    "description": "会写点代码的物理师⚛️，偶尔写点东西。",
+    "language": "zh-CN",
+    "favicon": "assets/favicon.svg"
+  },
+  "profile": {
+    "name": "蒙特卡卢",
+    "englishName": "AntonLu",
+    "avatar": "assets/avatar.svg",
+    "title": "物理师 / 网络工程师",
+    "bio": "会写点代码💻的物理师 ⚛️，偶尔写点东西💤。",
+    "location": "中国 · 山东",
+    "email": "antonlu2022@outlook.com",
+    "callsign": "BA4LSI",
+    "social": [
+      { "name": "GitHub", "url": "https://antonscitech.github.com/", "icon": "github" },
+      { "name": "邮箱", "url": "mailto:antonlu2022@outlook.com", "icon": "mail" },
+      { "name": "bilibili", "url": "https://example.com", "icon": "globe" }
+    ]
+  },
+  "skills": [
+    { "name": "TypeScript", "level": 90, "color": "#3178c6" },
+    { "name": "PHP", "level": 95, "color": "#00add8" },
+    { "name": "Python", "level": 80, "color": "#3776ab" },
+    { "name": "Vue", "level": 95, "color": "#5fa04e" },
+    { "name": "Rust", "level": 60, "color": "#de8c62" },
+    { "name": "React", "level": 80, "color": "#61dafb" },
+    { "name": "Node.js", "level": 75, "color": "#5fa04e" },
+    { "name": "Java", "level": 88, "color": "#5fa04e" }
+  ],
+  "projects": [
+    {
+      "name": "flownote",
+      "description": "一个轻量级的本地优先笔记工具，支持 Markdown 与双向链接。",
+      "url": "https://github.com/",
+      "stars": "1.2k",
+      "language": "TypeScript",
+      "color": "#3178c6"
+    },
+    {
+      "name": "gocache",
+      "description": "为 Go 服务设计的多级缓存库，简单、快、可观测。",
+      "url": "https://github.com/",
+      "stars": "856",
+      "language": "Go",
+      "color": "#00add8"
+    },
+    {
+      "name": "devkit",
+      "description": "日常开发小工具集合：格式化、转换、生成，一个命令行搞定。",
+      "url": "https://github.com/",
+      "stars": "432",
+      "language": "Rust",
+      "color": "#de8c62"
+    }
+  ],
+  "categories": {
+    "tech": {
+      "name": "技术随笔",
+      "description": "关于代码、架构与工程实践的一些思考。"
+    },
+    "opensource": {
+      "name": "开源项目",
+      "description": "项目进展、设计决策与踩过的坑。"
+    },
+    "life": {
+      "name": "生活记录",
+      "description": "工作之外的所见所想。"
+    }
+  },
+  "settings": {
+    "pinnedLimit": 3,
+    "recentLimit": 4
+  }
+}
