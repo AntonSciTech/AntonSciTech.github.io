@@ -163,7 +163,7 @@ function loadPosts() {
 
 /* ------------------------------ 公共布局 ------------------------------ */
 
-function layout({ title, description, pageFile, content, active }) {
+function layout({ title, description, pageFile, content, active, compactSidebar }) {
   const L = target => relPath(pageFile, target);
   const home = L('index.html');
   const nav = [
@@ -174,7 +174,7 @@ function layout({ title, description, pageFile, content, active }) {
   ];
   const avatar = isExternal(profile.avatar) ? profile.avatar : L(profile.avatar);
   const favicon = isExternal(site.favicon) ? site.favicon : L(site.favicon);
-  const initial = esc(profile.name.charAt(0) || 'H');
+  const initial = esc(profile.mark || profile.name.charAt(0) || 'H');
   const pageTitle = title ? `${title} · ${site.title}` : site.title;
 
   const socialLinks = profile.social.map(item => {
@@ -240,7 +240,7 @@ function layout({ title, description, pageFile, content, active }) {
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
-  <div class="page-shell">
+  <div class="page-shell${compactSidebar ? ' compact-sidebar' : ''}">
     ${sidebar}
     <div class="main-column">
       <header class="site-header">
@@ -475,7 +475,7 @@ function renderPostPage(post, prev, next, pageFile) {
     ${navHtml}
   </article>
 `;
-  return layout({ title: post.title, description: post.description || `${post.title} - ${site.description}`, pageFile, content, active: 'posts' });
+  return layout({ title: post.title, description: post.description || `${post.title} - ${site.description}`, pageFile, content, active: 'posts', compactSidebar: true });
 }
 
 /* ------------------------------ 构建流程 ------------------------------ */

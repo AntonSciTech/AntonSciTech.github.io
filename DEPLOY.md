@@ -48,6 +48,57 @@ git push -u origin main
 
 ---
 
+## 更新站点（发布最新版本）
+
+不管你用 GitHub Pages、EdgeOne，还是两边都用，更新流程都一样：**改本地文件 → 编译 → 推送 → 平台自动重新部署**。
+
+### 第一步：本地编译预览（可选但建议）
+
+改完 `config.json` 或加了文章后，先在本地生成并确认效果：
+
+```bash
+npm run build
+npm run dev
+```
+
+打开 <http://localhost:4173> 检查没问题，再进行下一步。
+
+### 第二步：提交并推送
+
+在项目根目录执行：
+
+```bash
+git add .
+git commit -m "update homepage"
+git push
+```
+
+三条命令的含义：
+- `git add .`：把所有改动加入暂存
+- `git commit -m "update homepage"`：生成一个版本记录
+- `git push`：推送到 GitHub，触发自动部署
+
+> 不需要手动提交 `dist/`——它已被 `.gitignore` 排除，两个平台都会自己重新构建。
+
+### 第三步：等待自动部署
+
+- **GitHub Pages**：仓库 **Actions** 标签页里 `Deploy to GitHub Pages` 跑完变绿就更新了
+- **EdgeOne Pages**：项目控制台 **Deployments** 里出现新的构建记录并显示成功
+
+通常几分钟内完成。如果刷新页面还是旧内容，多半是 CDN 缓存，等几分钟或按 Ctrl+F5 强制刷新。
+
+### 只改了文章 / 想快速更新
+
+如果只增删了 `.md` 文章，可以跳过本地预览，直接：
+
+```bash
+git add . && git commit -m "new post" && git push
+```
+
+推送后两边都会自动重新生成页面，新文章、新分类、置顶设置都会生效。
+
+---
+
 ## 二、绑定自定义域名
 
 ### 1. 在项目中写入域名
@@ -98,18 +149,62 @@ GitHub Pages 在国内访问速度不稳定，下面是几种常用方案。
 
 ### 方案 A：腾讯云 EdgeOne Pages（推荐）
 
-最省事的国内加速方式，直接绑定 GitHub 仓库，自动构建部署。
+最省事的国内加速方式：直接绑定 GitHub 仓库，代码一推送就自动构建并分发到国内边缘节点。
+链路是：**访客 → EdgeOne 国内边缘节点 → 页面内容**，不用自己管服务器。
 
-1. 打开 <https://edgeone.ai/pages>，用 GitHub 账号登录
-2. 点击 **Import**，选择你的仓库
-3. 构建配置填写：
-   - **Build command**：`npm run build`
-   - **Output directory**：`dist`
-   - **Node.js 版本**：20
-4. 部署完成后会分配一个 `https://xxx.edgeone.app` 域名，国内可直接访问
-5. 在 **Custom Domains** 中绑定自己的域名
+#### 第一步：用 GitHub 登录
 
-> 说明：使用平台分配的域名无需备案；绑定自有域名并走中国大陆节点时，需按腾讯云要求完成 ICP 备案。
+1. 打开 <https://edgeone.ai/pages>
+2. 点击 **Sign in / 登录**，选择 **GitHub** 授权登录（这样它能读到你的仓库）
+3. 首次使用按提示完成账号绑定即可
+
+#### 第二步：导入仓库
+
+1. 进入 Pages 控制台，点击 **Create / New Project** 或 **Import**
+2. 选择代码来源为 **GitHub**，授权访问你的仓库（第一次会让你确认授权范围）
+3. 在仓库列表里选中 `AntonSciTech.github.io`（或你自己的仓库名）
+
+> **Project name 不能照抄仓库名**：EdgeOne 要求项目名只能含小写字母、数字和连字符（1–54 位，连字符不能在首尾、不能连续）。`AntonSciTech.github.io` 有大写和点号，会报错。改成 `antonscitech-github-io` 或 `antonscitech-homepage` 即可。这只是平台内部标识，不影响 GitHub 仓库名和最终访问地址。
+
+#### 第三步：填构建配置
+
+导入时会有几个构建选项，按下面填：
+
+| 配置项 | 填写内容 | 说明 |
+| --- | --- | --- |
+| Build command | `npm run build` | 执行生成器，产出 `dist/` |
+| Output directory | `dist` | 部署的就是这个目录 |
+| Node.js version | `20` | 项目用的 Node 版本 |
+| Root directory | `/`（默认） | 项目就在仓库根目录 |
+
+> 这个项目用的是 GitHub Actions 构建，但 EdgeOne Pages 会**独立再构建一次**——它只关心构建命令和输出目录，和 Actions 互不冲突。两边产物一致。
+
+#### 第四步：部署并拿到域名
+
+1. 点 **Deploy / 部署**，等待首次构建完成（几分钟）
+2. 成功后会分配一个 `https://xxx.edgeone.app` 形式的域名
+3. 直接用这个域名访问，国内加载速度通常比 github.io 快很多
+
+#### 第五步（可选）：绑定自己的域名
+
+1. 进入项目的 **Custom Domains / 自定义域名**
+2. 添加你的域名，比如 `blog.example.com`
+3. 按提示到域名服务商处添加解析记录（通常是 CNAME 指向 EdgeOne 给的地址）
+4. 等待验证通过，EdgeOne 会自动签发 HTTPS 证书
+
+> **备案提醒**：
+> - 只用 `xxx.edgeone.app` 这个平台域名 → **不需要备案**，开箱即用
+> - 绑定自己的域名且走中国大陆节点 → 按腾讯云要求需要 **ICP 备案**
+> - 如果域名暂时没备案，可以先只用平台域名，或配合方案 B 的 Cloudflare 使用
+
+#### 更新文章后
+
+往 GitHub 仓库推送文章后，EdgeOne Pages 会检测到 push 并自动重新构建部署，不用手动操作。可以在项目的 **Deployments** 里看每次构建记录和日志。
+
+#### 优缺点
+
+- **优点**：国内访问快、免费额度足够个人主页、配置一次长期免维护、和 GitHub 仓库自动同步
+- **缺点**：绑定自有域名走国内节点需要备案；平台域名是 `edgeone.app` 后缀，不够个性化
 
 ### 方案 B：GitHub Pages + Cloudflare（免备案）
 
